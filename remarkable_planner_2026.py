@@ -9,8 +9,8 @@ Output:
   2026_Remarkable_Planner_NAV_rebuild.pdf
 
 Notes:
-- Uses DejaVuSans from system path: /usr/share/fonts/truetype/dejavu/DejaVuSans.ttf
-  If you're on macOS/Windows, update DEJAVU_TTF to a valid path.
+- Uses TTF font via DEJAVU_TTF (default points to macOS system font).
+  Adjust DEJAVU_TTF to a valid .ttf file if needed.
 """
 
 from __future__ import annotations
@@ -43,7 +43,7 @@ from reportlab.platypus import (
 # --------------------------
 
 OUT_PDF = "2026_Remarkable_Planner_NAV_rebuild.pdf"
-DEJAVU_TTF = "/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf"
+DEJAVU_TTF = "/Library/Fonts/Arial Unicode.ttf"  # macOS system font, update if necessary
 
 PAGE_W = 210 * mm
 PAGE_H = 280 * mm
@@ -140,6 +140,11 @@ def day_dest(d: date) -> str:
 
 def measure_text(text: str, font: str, size: int) -> float:
     return pdfmetrics.stringWidth(text, font, size)
+ 
+def week_index_for_weekstart(ws: date) -> int:
+    """Return week index (0-based) for a given week start date."""
+    delta = ws - WEEK0_START
+    return delta.days // 7
 
 
 # --------------------------

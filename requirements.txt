@@ -1,0 +1,4 @@
+# Project dependencies
+reportlab>=3.6.0
+# Use `pip freeze > requirements.txt` to update other packages
+# Use `pip freeze > requirements.txt` to update
